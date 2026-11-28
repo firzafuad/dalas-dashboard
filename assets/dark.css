@@ -1,0 +1,56 @@
+:root {
+  --primary-bg-color: #050914;
+  --primary-color: #e6edf7;
+  --secondary-bg-color: #1c2740;
+  --card-bg-color: #0b1220;
+  --border-color: #1c2740;
+  --mute-color: #7d8aa5;
+  --red-color: #ff6b6b;
+  --yellow-color: #fbbf24;
+  --blue-color: #60a5fa;
+  --green-color: #10b981;
+  --accent-color: #2563eb;
+}
+
+/* dropdown */
+.dash-dropdown, .dash-dropdown-content, .dash-dropdown-search-container {
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--border-color) !important;
+}
+.dash-dropdown-option, .dash-dropdown-search, .dash-dropdown-trigger-icon {
+  color: var(--primary-color) !important;
+}
+.dash-dropdown-option { background-color: var(--card-bg-color) !important; color: var(--primary-color); }
+.dash-dropdown-option:hover { background-color: var(--secondary-bg-color) !important; color: var(--primary-color) !important; }
+.dash-dropdown { outline-color: var(--accent-color) !important;}
+.dash-dropdown-option.selected { background-color: var(--card-bg-color) !important; color: var(--accent-color) !important; }
+.dash-dropdown-arrow { border-top-color: var(--mute-color) !important; }
+
+/* slider */
+.dash-slider-track { background-color: var(--secondary-bg-color) !important; }
+.dash-slider-range { background-color: var(--accent-color) !important; }
+.dash-slider-mark { color: var(--mute-color) !important; }
+.dash-slider-thumb { background-color: var(--card-bg-color) !important; border-color: var(--border-color) !important; }
+.dash-slider-thumb:focus { border-color: var(--accent-color) !important; outline-color: transparent; }
+.dash-slider-tooltip { background-color: var(--secondary-bg-color) !important;}
+
+/* Event Cards */
+.card-container {
+  display: grid;
+  overflow-y: auto; 
+  padding: 8px; 
+  grid-template-columns: repeat(1, minmax(0, 1fr)); 
+  gap: 0.75rem; 
+  max-height: 24rem;
+}
+
+@media (min-width: 768px) {
+  .card-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+  }
+}
+@media (min-width: 1024px) { 
+  .card-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); 
+  }
+}
