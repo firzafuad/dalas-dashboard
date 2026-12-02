@@ -20,7 +20,7 @@ DATASETS = {
     "pfts" : ["pfts_index","previous_pfts_index","variation","max_52_weeks_index","max_52_weeks_index_date","min_52_weeks_index","min_52_weeks_index_date"]
 }
 
-df = pd.read_csv("data/merged_dataset.csv", parse_dates=["date"])
+df = pd.read_csv("assets/merged_dataset.csv", parse_dates=["date"])
 df = df.rename(columns={v: k for k, v in COLS.items()})
 df["month"] = df["date"].dt.to_period("M").dt.to_timestamp()
 DATES = sorted(df["date"].unique())
