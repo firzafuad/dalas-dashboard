@@ -6,10 +6,10 @@ from data import GEO, MAROBS
 
 def build(fig, d) :
     food = d.food
-    t0, t1 = food["month"].min(), food["month"].max()
+    t0, t1 = food["date"].min(), food["date"].max()
 
-    a = (food.groupby(["market", "lat", "lon", "month"])["com_price"]
-       .mean().reset_index().sort_values("month"))
+    a = (food.groupby(["market", "lat", "lon", "date"])["com_price"]
+       .mean().reset_index().sort_values("date"))
 
     a["market"] = a["market"].replace(MAROBS)
     mk = (a.groupby(["market", "lat", "lon"])["com_price"]

@@ -2,7 +2,7 @@ import pandas as pd
 from dash import Dash, dcc, html
 import callbacks
 
-from data import MONTHS
+from data import DATES, ts
 from theme import *
 from components import *
 
@@ -24,10 +24,9 @@ app.layout = html.Div(
             html.Div(style={"display": "flex", "gap": "16px", "alignItems": "flex-start"}, children=[
                 html.Div(style={"flex": 1.4}, children=[
                     html.Div("Timeline range", style=LABEL),
-                    dcc.RangeSlider(id="range", min=0, max=len(MONTHS) - 1, step=1, value=[0, len(MONTHS) - 1],
-                                    allowCross=False, tooltip={"transform": "monthFormat"},
-                                    marks={i: pd.Timestamp(m).strftime("%Y-%m") for i, m in enumerate(MONTHS) if i % 12 == 0},
-                                    allow_direct_input=False),
+                    dcc.RangeSlider(id="range", min=ts[0], max=ts[-1], value=[ts[0], ts[-1]],
+                                    step=None, marks={i: d.strftime("%d %b") for i, d in zip(ts, DATES)},
+                                    tooltip={"transform": "dateFormat"}, allowCross=False, allow_direct_input=False),
                 ]),
                 dd("oblast", "Specific oblast"),
                 dd("category", "Commodity category"),

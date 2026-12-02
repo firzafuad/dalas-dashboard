@@ -1,7 +1,11 @@
 window.dccFunctions = window.dccFunctions || {};
-window.dccFunctions.monthFormat = function(value) {
-    const year = Math.floor(value/12);
-    const month = value%12+1;
+window.dccFunctions.dateFormat = function(value) {
+    const date = new Date(value * 1000);
+    const options = {
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+    };
 
-    return `${2021+year}-${month}`;
+    return date.toLocaleDateString("en-GB", options).replaceAll("/", "-");
 }

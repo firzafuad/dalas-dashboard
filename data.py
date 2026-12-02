@@ -23,7 +23,8 @@ DATASETS = {
 df = pd.read_csv("data/merged_dataset.csv", parse_dates=["date"])
 df = df.rename(columns={v: k for k, v in COLS.items()})
 df["month"] = df["date"].dt.to_period("M").dt.to_timestamp()
-MONTHS = sorted(df["month"].unique())
+DATES = sorted(df["date"].unique())
+ts = [d.timestamp() for d in DATES]
 
 food = df[["date", "month"] + DATASETS["commodities"]].drop_duplicates().dropna()
 fx = df[["date", "month"] + DATASETS["fx"]].drop_duplicates().dropna()
@@ -58,8 +59,8 @@ MAROBS = {m: o for m, o in zip(MARKET, OBLASTS)}
 
 
 # ------------------------------------------------------------------ HELPERS
-def monthly(food):
-    g = food.groupby("month").agg(com_price=("com_price", "mean"), com_usdprice=("com_usdprice", "mean")).reset_index()
+def aggregate(food, group = "date"):
+    g = food.groupby(group).agg(com_price=("com_price", "mean"), com_usdprice=("com_usdprice", "mean")).reset_index()
     p0, f0 = g["com_price"].iloc[0], g["com_usdprice"].iloc[0]
     g["idx_uah"] = g["com_price"] / p0 * 100
     g["idx_usd"] = g["com_usdprice"] / f0 * 100
@@ -68,10 +69,9 @@ def monthly(food):
 def in_range(df, rng):
     if rng == [] :
         return df
-    start = MONTHS[rng[0]]
-    end = MONTHS[rng[1]] + pd.offsets.MonthEnd(0)
 
-    return df[df["date"].between(start, end)]
+    dateRange = [pd.to_datetime(d, unit="s").to_datetime64() for d in rng]
+    return df[df["date"].between(dateRange[0], dateRange[1])]
 
 def filter_food(rng, oblast, cat, item):
     d = in_range(food, rng)

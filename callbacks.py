@@ -1,9 +1,9 @@
-from dash import callback, Input, Output, html, ALL, ctx
+from dash import callback, Input, Output, html, ctx
 from dash.exceptions import PreventUpdate
 import plotly.graph_objects as go
 import pandas as pd
 
-from data import monthly, get_subset, df
+from data import aggregate, get_subset, df
 from components import *
 from views import macro, regional, distribution, correlation
 
@@ -45,10 +45,11 @@ def kpis(rng, oblast, cat, item):
     s = get_subset(rng, oblast, cat, item)
     if s.fx.empty:
         return "No data", "0", "rows", "-", "", "-", {}, "-", {}
-    g = monthly(s.food)
-    t0, t1 = g["month"].iloc[0].strftime("%Y-%m"), g["month"].iloc[-1].strftime("%Y-%m")
+    g = aggregate(s.food)
+    t0, t1 = g["date"].iloc[0].strftime("%Y-%m"), g["date"].iloc[-1].strftime("%Y-%m")
     infl = g["idx_uah"].iloc[-1] / 100 - 1
     real = g["idx_usd"].iloc[-1] / 100 - 1
+
     fx_agg = s.fx.groupby("month").agg(fx_price=("fx_price", "mean")).reset_index()
     fx0, fx1 = fx_agg["fx_price"].iloc[0], fx_agg["fx_price"].iloc[-1]
     return (
@@ -87,7 +88,7 @@ def milestone_detail(clickData, view):
     if event.empty :
         event = pd.Series({"date": date, "month":date.replace(day=1), "event": "No event recorded"})
 
-    food = monthly(s.food).set_index("month")
+    food = aggregate(s.food, "month").set_index("month")
 
     j = food.index.get_loc(date.to_period("M").to_timestamp())
     food_row = food.iloc[j]
