@@ -32,7 +32,7 @@ events = df[["date", "month"] + DATASETS["event"]].drop_duplicates().dropna()
 pfts = df[["date", "month"] + DATASETS["pfts"]].drop_duplicates().dropna()
 
 # ------------------------------------------------------------------ Cache geodata to reduce loading time
-geofile = "data/oblasts.geojson"
+geofile = "assets/oblasts.geojson"
 geojs = Path(geofile)
 if not geojs.is_file() :
     rec_oblasts = ['Cherkasy', 'Chernihiv', 'Chernivtsi', 'Autonomous Republic of Crimea', 'Dnipropetrovsk',
