@@ -1,4 +1,4 @@
-# Project Title
+# Dalas Dashboard
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ These instructions will get you a copy of the project up and running on your loc
 git clone https://github.com/firzafuad/dalas-dashboard.git
 ```
 **Install Dependencies**
-<br>You might need to create a virtual environment first
+> You might need to create a virtual environment first
 ```bash
 pip install -r requirements.txt
 ```
