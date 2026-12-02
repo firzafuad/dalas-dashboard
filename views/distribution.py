@@ -7,4 +7,4 @@ def build(fig, d) :
     fig.update_layout(hovermode="closest", yaxis_title="Price (UAH)", yaxis_type="log", showlegend=False)
     title, sub = "Commodity Distribution & Dispersion", "Price spread per commodity category (log scale)."
 
-    return fig, title, sub, []
+    return fig, title, sub

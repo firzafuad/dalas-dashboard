@@ -12,4 +12,4 @@ def build(fig, d) :
     fig.update_layout(hovermode="closest")
     title, sub = "Correlation Heatmap Matrix", "Monthly mean price by category vs. exchange rate."
 
-    return fig, title, sub, []
+    return fig, title, sub

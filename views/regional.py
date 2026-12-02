@@ -29,4 +29,4 @@ def build(fig, d) :
 
     title, sub = "Regional Oblast Distortion", f"Mean price change per oblast, {t0} → {t1}."
 
-    return fig, title, sub, None
+    return fig, title, sub

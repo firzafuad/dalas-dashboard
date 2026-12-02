@@ -1,8 +1,9 @@
-from dash import callback, Input, Output, State, html, ALL, ctx
+from dash import callback, Input, Output, html, ALL, ctx
+from dash.exceptions import PreventUpdate
 import plotly.graph_objects as go
 import pandas as pd
 
-from data import monthly, get_subset, df, MILESTONES, events
+from data import monthly, get_subset, df
 from components import *
 from views import macro, regional, distribution, correlation
 
@@ -33,12 +34,6 @@ def set_view(*_):
 def style_btns(v):
     return [btn_style(v == x) for x in "ABCD"]
 
-@callback(Output("datescatter", "children"), Input("graph", "clickData"), prevent_initial_call=True)
-def showdate(x):
-    date = x["points"][0]["x"]
-    return html.Div(events[pd.to_datetime(date)])
-
-
 @callback(
     Output("badge", "children"), Output("k1-val", "children"), Output("k1-sub", "children"),
     Output("k2-val", "children"), Output("k2-sub", "children"),
@@ -66,7 +61,7 @@ def kpis(rng, oblast, cat, item):
 
 
 @callback(
-    Output("graph", "figure"), Output("title", "children"), Output("subtitle", "children"), Output("cards", "children"),
+    Output("graph", "figure"), Output("title", "children"), Output("subtitle", "children"),
     Input("view", "data"), Input("range", "value"), Input("oblast", "value"), Input("category", "value"), Input("item", "value"),
 )
 def render(view, rng, oblast, cat, item):
@@ -75,36 +70,38 @@ def render(view, rng, oblast, cat, item):
     if d.food.empty:
         return layout_base(fig), "No data", "Adjust the filters.", []
 
-    fig, title, sub, cards = VIEWS[view](fig, d)
-    return layout_base(fig), title, sub, cards
+    fig, title, sub = VIEWS[view](fig, d)
+    return layout_base(fig), title, sub
 
 
-@callback(Output("detail", "children"), Input({"type": "ms", "i": ALL}, "n_clicks"),
-              State("range", "value"), State("oblast", "value"), State("category", "value"),
+@callback(Output("detail", "children"), Input("graph", "clickData"), Input("view", "data"),
               prevent_initial_call=True)
-def milestone_detail(_, rng, oblast, cat):
-    if not ctx.triggered_id:
-        return ""
-    date, name, categ, desc, fx, pfts = MILESTONES[ctx.triggered_id["i"]]
+def milestone_detail(clickData, view):
+    if view != "A" :
+        raise PreventUpdate
     
-    s = get_subset(rng, oblast, cat, "All")
+    s = get_subset()
+    date = pd.to_datetime(clickData["points"][0]["x"])
 
-    fx_agg = s.fx.groupby("month").agg(fx_price=("fx_price", "mean")).reset_index()
-    fx_agg = fx_agg.set_index("month")
-    food_agg = monthly(s.food).set_index("month")
-    if date not in fx_agg.index:
-        return ""
-    i = food_agg.index.get_loc(date)
-    row = food_agg.iloc[i]
-    prev = food_agg.iloc[i - 1] if i > 0 else row
+    event = s.events[s.events["date"] == date]
+    if event.empty :
+        event = pd.Series({"date": date, "month":date.replace(day=1), "event": "No event recorded"})
 
-    row_fx = fx_agg.iloc[i]
-    prev_fx = fx_agg.iloc[i-1] if i > 0 else row_fx
+    food = monthly(s.food).set_index("month")
+
+    j = food.index.get_loc(date.to_period("M").to_timestamp())
+    food_row = food.iloc[j]
+    food_prev = food.iloc[j - 1] if j > 0 else food_row
+
+    fx = s.fx
+    i = fx["date"].searchsorted(date)
+    fx_row = fx.iloc[i]
+    fx_prev = fx.iloc[i - 1] if i > 0 else fx_row
 
     return html.Div(style={**CARD, "borderLeft": f"3px solid {C['red']}"}, children=[
-        html.Div(f"{name} ({date:%Y-%m})", style={"fontWeight": 700}),
-        html.Div(desc, style={"color": C["mute"], "margin": "4px 0 8px"}),
-        html.Div(f"Food index (UAH): {row.idx_uah:.1f} ({row.idx_uah / prev.idx_uah - 1:+.1%} m/m)  |  "
-                 f"USD/UAH: {row_fx.fx_price:.2f} ({row_fx.fx_price / prev_fx.fx_price - 1:+.1%} m/m)  |  "
-                 f"Food price (USD equiv): {row.idx_usd:.1f} ({row.idx_usd / prev.idx_usd - 1:+.1%} m/m)"),
+        html.Div(f"{date:%Y-%m-%d}", style={"fontWeight": 700}),
+        html.Div(event.event, style={"color": C["mute"], "margin": "4px 0 8px"}),
+        html.Div(f"Food index (UAH): {food_row.idx_uah:.1f} ({food_row.idx_uah / food_prev.idx_uah - 1:+.1%} m/m)  |  "
+                 f"USD/UAH: {fx_row.fx_price:.2f} ({fx_row.fx_price / fx_prev.fx_price - 1:+.1%} m/m)  |  "
+                 f"Food price (USD equiv): {food_row.idx_usd:.1f} ({food_row.idx_usd / food_prev.idx_usd - 1:+.1%} m/m)"),
     ])

@@ -57,7 +57,6 @@ app.layout = html.Div(
                 dcc.Graph(id="graph", style={"height": "480px"}, config={"displaylogo": False}),
             ]),
             html.Div(id="detail", style={"marginTop": "12px", "fontSize": "13px"}),
-            html.Div(id="cards", style={**CARD, "display": "flex", "gap": "10px", "flexWrap": "wrap", "marginTop": "10px"}),
         ]),
     ],
 )
