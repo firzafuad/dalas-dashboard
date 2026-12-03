@@ -78,11 +78,16 @@ def render(view, rng, oblast, cat, item):
 @callback(Output("detail", "children"), Input("graph", "clickData"), Input("view", "data"),
               prevent_initial_call=True)
 def milestone_detail(clickData, view):
+    if ctx.triggered_id != "graph" :
+        return None
     if view != "A" :
         raise PreventUpdate
     
     s = get_subset()
-    date = pd.to_datetime(clickData["points"][0]["x"])
+    date = pd.to_datetime(clickData["points"][0]["x"], errors='coerce')
+
+    if pd.isna(date) :
+        raise PreventUpdate
 
     event = s.events[s.events["date"] == date]
     if event.empty :
@@ -99,10 +104,27 @@ def milestone_detail(clickData, view):
     fx_row = fx.iloc[i]
     fx_prev = fx.iloc[i - 1] if i > 0 else fx_row
 
+    pfts = s.pfts
+    pfts_row = pfts.iloc[i]
+
     return html.Div(style={**CARD, "borderLeft": f"3px solid {C['red']}"}, children=[
         html.Div(f"{date:%Y-%m-%d}", style={"fontWeight": 700}),
-        html.Div(event.event, style={"color": C["mute"], "margin": "4px 0 8px"}),
-        html.Div(f"Food index (UAH): {food_row.idx_uah:.1f} ({food_row.idx_uah / food_prev.idx_uah - 1:+.1%} m/m)  |  "
-                 f"USD/UAH: {fx_row.fx_price:.2f} ({fx_row.fx_price / fx_prev.fx_price - 1:+.1%} m/m)  |  "
-                 f"Food price (USD equiv): {food_row.idx_usd:.1f} ({food_row.idx_usd / food_prev.idx_usd - 1:+.1%} m/m)"),
+        html.Div(style={'display':"flex"}, children=[
+            html.P(event.event, style={"whiteSpace": "pre-line", "color": C["mute"], "margin": "4px 0 8px", "flex": "2"}),
+            html.Div(className="idx-card", children=[
+                html.Div("Economic Snapshot", style={"font-size": "14px", "font-weight": "bolder", "border-bottom": "1px solid #1c2740"}, className="idx-container"),
+                html.Div(className="idx-container", children=[
+                    html.Span("Food index (UAH):", className="idx-param"),
+                    html.Span(f"{food_row.idx_uah:.1f} ({food_row.idx_uah / food_prev.idx_uah - 1:+.1%})", className="idx-val"),
+                ]),
+                html.Div(className="idx-container", children=[
+                    html.Span("USD/UAH:", className="idx-param"),
+                    html.Span(f"{fx_row.fx_price:.2f} ({fx_row.fx_price / fx_prev.fx_price - 1:+.1%})", className="idx-val"),
+                ]),
+                html.Div(className="idx-container", children=[
+                    html.Span("PFTS index", className="idx-param"),
+                    html.Span(f"{pfts_row.pfts_index} ({pfts_row.variation})", className="idx-val")
+                ]),
+            ]),
+        ]),
     ])

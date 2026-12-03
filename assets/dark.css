@@ -34,6 +34,31 @@
 .dash-slider-thumb:focus { border-color: var(--accent-color) !important; outline-color: transparent; }
 .dash-slider-tooltip { background-color: var(--secondary-bg-color) !important;}
 
+.idx-card {
+  background-color: var(--primary-bg-color);
+  flex: 0.5;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+}
+
+.idx-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.idx-param {
+  color: var(--mute-color);
+}
+
+.idx-val {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
 /* Event Cards */
 .card-container {
   display: grid;
