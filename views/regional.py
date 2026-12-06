@@ -1,7 +1,6 @@
 import plotly.graph_objects as go
 import plotly.express as px
 
-from theme import C
 from data import GEO, MAROBS
 
 def build(fig, d) :

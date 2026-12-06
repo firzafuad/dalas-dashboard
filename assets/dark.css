@@ -12,9 +12,17 @@
   --accent-color: #2563eb;
 }
 
+body {
+  background-color: var(--primary-bg-color);
+  color: var(--primary-color);
+  min-height: 100vh;
+  padding: 20px;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
 /* dropdown */
 .dash-dropdown, .dash-dropdown-content, .dash-dropdown-search-container {
-  background-color: var(--card-bg-color) !important;
+  background-color: var(--primary-bg-color) !important;
   border-color: var(--border-color) !important;
 }
 .dash-dropdown-option, .dash-dropdown-search, .dash-dropdown-trigger-icon {
@@ -67,6 +75,22 @@
   grid-template-columns: repeat(1, minmax(0, 1fr)); 
   gap: 0.75rem; 
   max-height: 24rem;
+}
+
+.card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.label {
+  font-size: 11px;
+  color: var(--mute-color);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
 }
 
 @media (min-width: 768px) {

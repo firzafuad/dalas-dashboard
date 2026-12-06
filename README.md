@@ -56,5 +56,4 @@ Visit: http://localhost:8050
 ├── data.py                 # Data loader (loads once), helper functions
 ├── main.py                 # Entry point: creates Dash(), runs server
 ├── requirements.txt        # Packages required to launch dashboard
-├── theme.py                # Styles (soon will be removed)
 └── README.md

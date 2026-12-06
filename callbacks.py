@@ -43,7 +43,7 @@ def style_btns(v):
 )
 def kpis(rng, oblast, cat, item):
     s = get_subset(rng, oblast, cat, item)
-    if s.fx.empty:
+    if s.food.empty:
         return "No data", "0", "rows", "-", "", "-", {}, "-", {}
     g = aggregate(s.food)
     t0, t1 = g["date"].iloc[0].strftime("%Y-%m"), g["date"].iloc[-1].strftime("%Y-%m")
@@ -56,8 +56,8 @@ def kpis(rng, oblast, cat, item):
         f"Active Subset: {len(s.food):,} rows • {s.food['oblast'].nunique()} oblasts • {g.shape[0]} months",
         f"{len(s.food):,}", f"{s.food['oblast'].nunique()} oblasts • {t0} → {t1}",
         f"{fx0:.1f} → {fx1:.1f}", f"{fx1 / fx0 - 1:+.1%} exchange rate change",
-        f"{infl:+.1%}", {"fontSize": "26px", "fontWeight": 700, "color": C["red"]},
-        f"{real:+.1%}", {"fontSize": "26px", "fontWeight": 700, "color": C["blue"]},
+        f"{infl:+.1%}", {"fontSize": "26px", "fontWeight": 700, "color": "#ff6b6b"},
+        f"{real:+.1%}", {"fontSize": "26px", "fontWeight": 700, "color": "#60a5fa"},
     )
 
 
@@ -69,7 +69,7 @@ def render(view, rng, oblast, cat, item):
     d = get_subset(rng, oblast, cat, item)
     fig = go.Figure()
     if d.food.empty:
-        return layout_base(fig), "No data", "Adjust the filters.", []
+        return layout_base(fig), "No data", "Adjust the filters."
 
     fig, title, sub = VIEWS[view](fig, d)
     return layout_base(fig), title, sub
@@ -106,12 +106,11 @@ def milestone_detail(clickData, view):
 
     pfts = s.pfts
     pfts_row = pfts.iloc[i]
-    print(type(pfts_row.variation))
 
-    return html.Div(style={**CARD, "borderLeft": f"3px solid {C['red']}"}, children=[
+    return html.Div(className="card", style={"borderLeft": "3px solid #ff6b6b"}, children=[
         html.Div(f"{date:%Y-%m-%d}", style={"fontWeight": 700, "font-size": "14px"}),
         html.Div(style={'display':"flex"}, children=[
-            html.Div(style={"color": C["mute"], "margin": "4px 0 8px", "flex": "2"}, children=render_text(event.event.values[0])),
+            html.Div(style={"color": "#7d8aa5", "margin": "4px 0 8px", "flex": "2"}, children=render_text(event.event.values[0])),
             html.Div(className="idx-card", children=[
                 html.Div("Economic Snapshot", style={"font-size": "14px", "font-weight": "bolder", "border-bottom": "1px solid #1c2740"}, className="idx-container"),
                 html.Div(className="idx-container", children=[

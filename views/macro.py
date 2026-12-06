@@ -1,9 +1,6 @@
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from data import *
-from theme import C
-
 def build(fig, d) :
     fx = d.fx
     pfts = d.pfts
@@ -24,15 +21,15 @@ def build(fig, d) :
         specs=[[{"secondary_y": True}], [{"type": "scatter"}]]
     )
     fig.add_trace(go.Scatter(x=food["date"], y=food["idx_uah"], name="Food Price Index (UAH)", mode="lines",
-                             line=dict(color=C["red"]), fill="tozeroy", fillcolor="rgba(255,107,107,.12)",
+                             line=dict(color="#ff6b6b"), fill="tozeroy", fillcolor="rgba(255,107,107,.12)",
                              hovertemplate="%{y:.1f}"), secondary_y=False, row=1, col=1)
     fig.add_trace(go.Scatter(x=fx["date"], y=fx["fx_price"], name="USD/UAH Exchange Rate", mode="lines",
-                             line=dict(color=C["yellow"]), hovertemplate="%{y:.2f}"), secondary_y=False, row=1, col=1)
+                             line=dict(color="#fbbf24"), hovertemplate="%{y:.2f}"), secondary_y=False, row=1, col=1)
     fig.add_trace(go.Scatter(x=food["date"], y=food["idx_usd"], name="Food Price (USD equiv)", mode="lines",
-                             line=dict(color=C["blue"], dash="dash"), yaxis="y2", hovertemplate="%{y:.1f}"), secondary_y=True, row=1, col=1)
+                             line=dict(color="#60a5fa", dash="dash"), yaxis="y2", hovertemplate="%{y:.1f}"), secondary_y=True, row=1, col=1)
     
     fig.add_trace(go.Scatter(x=pfts["date"], y=pfts["pfts_index"], name="PFTS Index", mode="lines",
-                             line=dict(color=C["green"]), hovertemplate="%{y:.1f}"), row=2, col=1)
+                             line=dict(color="#10b981"), hovertemplate="%{y:.1f}"), row=2, col=1)
 
     fig.update_yaxes(title_text="Food Index & FX Rate", secondary_y=False, row=1, col=1)
     fig.update_yaxes(title_text="Food Price Index (USD equiv)", secondary_y=True, row=1, col=1)
