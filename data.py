@@ -75,12 +75,15 @@ def in_range(df, rng):
 
 def filter_food(rng, oblast, cat, item):
     d = in_range(food, rng)
+    # filter oblasts
     if oblast != "All":
-        d = d[d["oblast"] == oblast]
+        d = d[d["oblast"].isin(oblast)]
+    # filter categories
     if cat != "All":
-        d = d[d["category"] == cat]
+        d = d[d["category"].isin(cat)]
+    # filter items in each category selected
     if item != "All":
-        d = d[d["item"] == item]
+        d = d[d["item"].isin(item)]
     return d
 
 @dataclass

@@ -25,9 +25,10 @@ body {
   background-color: var(--primary-bg-color) !important;
   border-color: var(--border-color) !important;
 }
-.dash-dropdown-option, .dash-dropdown-search, .dash-dropdown-trigger-icon {
+.dash-dropdown-option, .dash-dropdown-search, .dash-dropdown-trigger-icon, .dash-dropdown-action-button {
   color: var(--primary-color) !important;
 }
+.dash-dropdown-action-button:hover { color: var(--accent-color) !important;}
 .dash-dropdown-option { background-color: var(--card-bg-color) !important; color: var(--primary-color); }
 .dash-dropdown-option:hover { background-color: var(--secondary-bg-color) !important; color: var(--primary-color) !important; }
 .dash-dropdown { outline-color: var(--accent-color) !important;}

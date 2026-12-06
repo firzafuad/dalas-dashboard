@@ -16,7 +16,7 @@ def kpi(id_, label, sub):
 
 
 def dd(id_, label):
-    return html.Div(style={"flex": 1}, children=[html.Div(label, className="label"), dcc.Dropdown(id=id_, clearable=False, style={"fontSize": "13px"})])
+    return html.Div(style={"flex": 1}, children=[html.Div(label, className="label"), dcc.Dropdown(id=id_, multi=True, style={"fontSize": "13px"})])
 
 def render_text(text) :
     paragraphs = [p for p in text.split("\n") if p.strip()]

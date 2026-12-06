@@ -12,18 +12,23 @@ VIEWS = {"A": macro.build, "B": regional.build,
 
 @callback(Output("oblast", "options"), Output("oblast", "value"), Input("oblast", "id"))
 def oblast_opts(_):
-    return ["All"] + sorted(df["oblast"].dropna().unique()), "All"
+    oblasts = sorted(df["oblast"].dropna().unique())
+    return oblasts, oblasts
 
 
 @callback(Output("category", "options"), Output("category", "value"), Input("category", "id"))
 def cat_opts(_):
-    return ["All"] + sorted(df["category"].dropna().unique()), "All"
+    cats = sorted(df["category"].dropna().unique())
+    return cats, cats
 
 @callback(Output("item", "options"), Output("item", "value"), Input("category", "value"))
 def item_opts(cat):
-    if cat == "All" :
-        return ["All"] + sorted(df["item"].dropna().unique()), "All"
-    return ["All"] + sorted(df[df["category"] == cat]["item"].dropna().unique()), "All"
+    cats = sorted(df["category"].dropna().unique())
+    if len(cat) == len(cats) :
+        items = sorted(df["item"].dropna().unique())
+    else :
+        items = sorted(df[df["category"].isin(cat)]["item"].dropna().unique())
+    return items, items
 
 
 @callback(Output("view", "data"), [Input(f"b-{v}", "n_clicks") for v in "ABCD"], prevent_initial_call=True)
