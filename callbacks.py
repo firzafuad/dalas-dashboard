@@ -91,7 +91,7 @@ def milestone_detail(clickData, view):
 
     event = s.events[s.events["date"] == date]
     if event.empty :
-        event = pd.Series({"date": date, "month":date.replace(day=1), "event": "No event recorded"})
+        event = pd.DataFrame({"date": [date], "month":[date.replace(day=1)], "event": ["No event recorded"]})
 
     food = aggregate(s.food, "month").set_index("month")
 
@@ -106,11 +106,12 @@ def milestone_detail(clickData, view):
 
     pfts = s.pfts
     pfts_row = pfts.iloc[i]
+    print(type(pfts_row.variation))
 
     return html.Div(style={**CARD, "borderLeft": f"3px solid {C['red']}"}, children=[
-        html.Div(f"{date:%Y-%m-%d}", style={"fontWeight": 700}),
+        html.Div(f"{date:%Y-%m-%d}", style={"fontWeight": 700, "font-size": "14px"}),
         html.Div(style={'display':"flex"}, children=[
-            html.P(event.event, style={"whiteSpace": "pre-line", "color": C["mute"], "margin": "4px 0 8px", "flex": "2"}),
+            html.Div(style={"color": C["mute"], "margin": "4px 0 8px", "flex": "2"}, children=render_text(event.event.values[0])),
             html.Div(className="idx-card", children=[
                 html.Div("Economic Snapshot", style={"font-size": "14px", "font-weight": "bolder", "border-bottom": "1px solid #1c2740"}, className="idx-container"),
                 html.Div(className="idx-container", children=[
@@ -123,7 +124,7 @@ def milestone_detail(clickData, view):
                 ]),
                 html.Div(className="idx-container", children=[
                     html.Span("PFTS index", className="idx-param"),
-                    html.Span(f"{pfts_row.pfts_index} ({pfts_row.variation})", className="idx-val")
+                    html.Span(f"{pfts_row.pfts_index:.2f} ({pfts_row.variation:+.1%})", className="idx-val")
                 ]),
             ]),
         ]),
