@@ -24,7 +24,7 @@ def render_text(text) :
 
 def layout_base(fig):
     fig.update_layout(template="plotly_dark", paper_bgcolor="#0b1220", plot_bgcolor="#0b1220",
-                      margin=dict(l=50, r=50, t=20, b=40), hovermode="x unified",
+                      margin=dict(l=50, r=50, t=20, b=40),
                       legend=dict(orientation="h", y=-0.15, x=0.5, xanchor="center"),
                       font=dict(color="#e6edf7"))
     fig.update_xaxes(gridcolor="#1c2740")

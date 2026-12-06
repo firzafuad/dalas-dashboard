@@ -8,7 +8,7 @@ def build(fig, d) :
     corr = p.corr().round(2)
     fig.add_trace(go.Heatmap(z=corr.values, x=corr.columns, y=corr.index, zmin=-1, zmax=1,
                              colorscale="RdBu", reversescale=True, text=corr.values, texttemplate="%{text}",
-                             hovertemplate="%{y} x %{x}: %{z}<extra></extra>"))
+                             hovertemplate="<b>%{y} x %{x}</b><br>%{z}<extra></extra>"))
     fig.update_layout(hovermode="closest")
     title, sub = "Correlation Heatmap Matrix", "Monthly mean price by category vs. exchange rate."
 

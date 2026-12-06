@@ -35,7 +35,7 @@ def build(fig, d) :
     fig.update_yaxes(title_text="Food Price Index (USD equiv)", secondary_y=True, row=1, col=1)
     fig.update_yaxes(title_text="PFTS Index", row=2, col=1)
 
-    fig.update_xaxes(unifiedhovertitle=dict(text="<b>%{x|%A, %B %d, %Y}</b>"))
+    fig.update_xaxes(unifiedhovertitle=dict(text="<b>%{x|%A, %d %B, %Y}</b>"))
     fig.update_xaxes(title_text="Date", row=2, col=1)
 
     fig.update_layout(hovermode='x unified')
