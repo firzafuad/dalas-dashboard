@@ -53,7 +53,7 @@ app.layout = html.Div(
             html.Div(style={**CARD, "marginBottom": "16px"}, children=[
                 html.Div(id="title", style={"fontWeight": 700, "fontSize": "16px"}),
                 html.Div(id="subtitle", style={"fontSize": "12px", "color": C["mute"], "marginBottom": "6px"}),
-                dcc.Graph(id="graph", style={"height": "480px"}, config={"displaylogo": False}),
+                dcc.Graph(id="graph", style={"height": "720px"}, config={"displaylogo": False}),
             ]),
             html.Div(id="detail", style={"marginTop": "12px", "fontSize": "13px"}),
         ]),
